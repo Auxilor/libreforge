@@ -21,6 +21,7 @@ import kotlin.math.ceil
 object EffectAutosmelt : Effect<NoCompileData>("autosmelt") {
     override val description = "Automatically smelts blocks as they are mined, converting drops to their furnace output."
     override val categories = setOf("world", "inventory")
+    override val additionalInfo = listOf("Requires a drop trigger: block_item_drop, entity_item_drop, catch_fish, & shear")
 
     override val isPermanent = false
 
