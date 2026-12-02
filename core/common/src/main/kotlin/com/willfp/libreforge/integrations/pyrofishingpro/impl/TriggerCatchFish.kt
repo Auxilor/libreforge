@@ -5,6 +5,7 @@ import com.willfp.libreforge.triggers.Trigger
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
 import me.arsmagica.API.PyroFishCatchEvent
+import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 
 object TriggerCatchFish : Trigger("pyro_catch_fish") {
@@ -28,9 +29,13 @@ object TriggerCatchFish : Trigger("pyro_catch_fish") {
         TriggerParameter.VALUE
     )
 
+    private val playerGetter = PyroFishCatchEvent::class.java.methods
+        .firstOrNull { it.name == "getPlayer" && it.parameterCount == 0 }
+        ?: PyroFishCatchEvent::class.java.getMethod("a")
+
     @EventHandler
     fun handle(event: PyroFishCatchEvent) {
-        val player = event.a() ?: return
+        val player = playerGetter.invoke(event) as? Player ?: return
 
         this.dispatch(
             player.toDispatcher(),
