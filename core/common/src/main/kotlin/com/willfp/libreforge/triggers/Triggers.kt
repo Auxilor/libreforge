@@ -53,6 +53,7 @@ import com.willfp.libreforge.triggers.impl.TriggerEntityItemDrop
 import com.willfp.libreforge.triggers.impl.TriggerEntitySpawn
 import com.willfp.libreforge.triggers.impl.TriggerEntityTarget
 import com.willfp.libreforge.triggers.impl.TriggerEntityTeleport
+import com.willfp.libreforge.triggers.impl.TriggerEntityTransform
 import com.willfp.libreforge.triggers.impl.TriggerFallDamage
 import com.willfp.libreforge.triggers.impl.TriggerFillBucket
 import com.willfp.libreforge.triggers.impl.TriggerGainCurrency
@@ -241,6 +242,7 @@ object Triggers : AliasedRegistry<Trigger>() {
         register(TriggerEntitySpawn)
         register(TriggerEntityTarget)
         register(TriggerEntityTeleport)
+        register(TriggerEntityTransform)
         register(TriggerFallDamage)
         register(TriggerFillBucket)
         register(TriggerGainCurrency)
