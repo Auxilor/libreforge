@@ -59,6 +59,7 @@ import com.willfp.libreforge.filters.impl.FilterTamedEntity
 import com.willfp.libreforge.filters.impl.FilterText
 import com.willfp.libreforge.filters.impl.FilterTextContains
 import com.willfp.libreforge.filters.impl.FilterThisItem
+import com.willfp.libreforge.filters.impl.FilterTransformReason
 import com.willfp.libreforge.filters.impl.FilterValueAbove
 import com.willfp.libreforge.filters.impl.FilterValueBelow
 import com.willfp.libreforge.filters.impl.FilterValueEquals
@@ -128,6 +129,7 @@ object Filters : AliasedRegistry<Filter<*, *>>() {
         register(FilterBlockUsed)
         register(FilterBlocks)
         register(FilterDamageCause)
+        register(FilterTransformReason)
         register(FilterEnchant)
         register(FilterEntities)
         register(FilterFromSpawner)
