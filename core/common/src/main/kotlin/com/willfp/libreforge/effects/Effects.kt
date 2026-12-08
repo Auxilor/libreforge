@@ -82,6 +82,7 @@ import com.willfp.libreforge.effects.impl.EffectFillHeldStack
 import com.willfp.libreforge.effects.impl.EffectFirework
 import com.willfp.libreforge.effects.impl.EffectFlight
 import com.willfp.libreforge.effects.impl.EffectFoodMultiplier
+import com.willfp.libreforge.effects.impl.EffectFreezeDamageMultiplier
 import com.willfp.libreforge.effects.impl.EffectFrostNova
 import com.willfp.libreforge.effects.impl.EffectGiveAbsorption
 import com.willfp.libreforge.effects.impl.EffectGiveFood
@@ -624,6 +625,7 @@ object Effects : AliasedRegistry<Effect<*>>() {
         register(EffectFirework)
         register(EffectFlight)
         register(EffectFoodMultiplier)
+        register(EffectFreezeDamageMultiplier)
         register(EffectFrostNova)
         register(EffectGiveFood)
         register(EffectGiveGlobalPoints)
