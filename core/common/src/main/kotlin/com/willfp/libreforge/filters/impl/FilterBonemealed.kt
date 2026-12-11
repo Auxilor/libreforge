@@ -2,9 +2,9 @@ package com.willfp.libreforge.filters.impl
 
 import com.willfp.eco.core.config.interfaces.Config
 import com.willfp.libreforge.ArgType
+import com.willfp.libreforge.BonemealedBlocks
 import com.willfp.libreforge.NoCompileData
 import com.willfp.libreforge.filters.Filter
-import com.willfp.libreforge.isBonemealed
 import com.willfp.libreforge.triggers.TriggerData
 
 object FilterBonemealed : Filter<NoCompileData, Boolean>("bonemealed") {
@@ -21,5 +21,5 @@ object FilterBonemealed : Filter<NoCompileData, Boolean>("bonemealed") {
     override fun getValue(config: Config, data: TriggerData?, key: String): Boolean = config.getBool(key)
 
     override fun isMet(data: TriggerData, value: Boolean, compileData: NoCompileData): Boolean =
-        data.block?.let { it.isBonemealed == value } != false
+        data.block?.let { BonemealedBlocks.isBonemealedAfter(it, data.event) == value } != false
 }
