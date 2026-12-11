@@ -43,6 +43,7 @@ import com.willfp.libreforge.effects.impl.EffectBlockReach
 import com.willfp.libreforge.effects.impl.EffectBonusHealth
 import com.willfp.libreforge.effects.impl.EffectBreakBlock
 import com.willfp.libreforge.effects.impl.EffectBrewTimeMultiplier
+import com.willfp.libreforge.effects.impl.EffectBrewingFuelMultiplier
 import com.willfp.libreforge.effects.impl.EffectBroadcast
 import com.willfp.libreforge.effects.impl.EffectBurningTimeMultiplier
 import com.willfp.libreforge.effects.impl.EffectCancelDrops
@@ -83,6 +84,8 @@ import com.willfp.libreforge.effects.impl.EffectFirework
 import com.willfp.libreforge.effects.impl.EffectFlight
 import com.willfp.libreforge.effects.impl.EffectFoodMultiplier
 import com.willfp.libreforge.effects.impl.EffectFrostNova
+import com.willfp.libreforge.effects.impl.EffectFuelPreserveChance
+import com.willfp.libreforge.effects.impl.EffectFurnaceBurnTimeMultiplier
 import com.willfp.libreforge.effects.impl.EffectGiveAbsorption
 import com.willfp.libreforge.effects.impl.EffectGiveFood
 import com.willfp.libreforge.effects.impl.EffectGiveGlobalPoints
@@ -565,6 +568,9 @@ object Effects : AliasedRegistry<Effect<*>>() {
     init {
         register(EffectAOE)
         register(EffectAOEBlocks)
+        register(EffectBrewingFuelMultiplier)
+        register(EffectFuelPreserveChance)
+        register(EffectFurnaceBurnTimeMultiplier)
         register(EffectGiveAbsorption)
         register(EffectAddDamage)
         register(EffectAddEnchant)
