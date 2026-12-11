@@ -7,6 +7,7 @@ import com.willfp.libreforge.AliasedRegistry
 import com.willfp.libreforge.ConfigWarning
 import com.willfp.libreforge.ViolationContext
 import com.willfp.libreforge.deprecationMessage
+import com.willfp.libreforge.filters.impl.FilterFuelItems
 import com.willfp.libreforge.filters.impl.FilterIsMonth
 import com.willfp.libreforge.filters.impl.FilterIsDayOfWeek
 import com.willfp.libreforge.filters.impl.FilterIsDayOfMonth
@@ -131,6 +132,7 @@ object Filters : AliasedRegistry<Filter<*, *>>() {
         register(FilterEnchant)
         register(FilterEntities)
         register(FilterFromSpawner)
+        register(FilterFuelItems)
         register(FilterFullyCharged)
         register(FilterFullyGrown)
         register(FilterHoneyLevelFull)
