@@ -4,12 +4,14 @@ import com.willfp.eco.core.config.interfaces.Config
 import com.willfp.eco.core.items.Items
 import com.willfp.eco.core.items.TestableItem
 import com.willfp.eco.core.recipe.parts.EmptyTestableItem
-import com.willfp.eco.core.recipe.parts.TestableStack
 import com.willfp.libreforge.ArgType
 import com.willfp.libreforge.ViolationContext
+import com.willfp.libreforge.containerInventory
+import com.willfp.libreforge.countMatching
 import com.willfp.libreforge.filters.Filter
+import com.willfp.libreforge.lookupAmount
 import com.willfp.libreforge.triggers.TriggerData
-import org.bukkit.block.Container
+import com.willfp.libreforge.withoutAmount
 
 object FilterContainerContains : Filter<Collection<TestableItem>, Collection<String>>("container_contains") {
     override val description = "Matches when the block is a container holding any of the given items."
@@ -27,14 +29,10 @@ object FilterContainerContains : Filter<Collection<TestableItem>, Collection<Str
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: Collection<TestableItem>): Boolean {
         val block = data.block ?: return true
-        val contents = (block.state as? Container)?.run { inventory.contents.filterNotNull() }.orEmpty()
 
-        return compileData.any { test ->
-            val stack = test as? TestableStack
-            val item = stack?.handle ?: test
-
-            contents.filter { item.matches(it) }.sumOf { it.amount } >= stack?.amount ?: 1
-        }
+        return block.containerInventory?.let { inventory ->
+            compileData.any { inventory.countMatching(it.withoutAmount) >= it.lookupAmount }
+        } == true
     }
 
     override fun makeCompileData(
