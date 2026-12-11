@@ -9,6 +9,8 @@ import com.willfp.libreforge.triggers.impl.TriggerAltClick
 import com.willfp.libreforge.triggers.impl.TriggerBite
 import com.willfp.libreforge.triggers.impl.TriggerBlockItemDrop
 import com.willfp.libreforge.triggers.impl.TriggerBlockXpDrop
+import com.willfp.libreforge.triggers.impl.TriggerConsumeBrewingFuel
+import com.willfp.libreforge.triggers.impl.TriggerConsumeCookingFuel
 import com.willfp.libreforge.triggers.impl.TriggerEntityXpDrop
 import com.willfp.libreforge.triggers.impl.TriggerBoneMealCrop
 import com.willfp.libreforge.triggers.impl.TriggerBowAttack
@@ -191,6 +193,8 @@ object Triggers : AliasedRegistry<Trigger>() {
     }
 
     init {
+        register(TriggerConsumeBrewingFuel)
+        register(TriggerConsumeCookingFuel)
         register(TriggerGroupCustom)
         register(TriggerGroupStatic)
         register(TriggerGroupGlobalStatic)
