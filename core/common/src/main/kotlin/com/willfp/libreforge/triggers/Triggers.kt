@@ -103,6 +103,7 @@ import com.willfp.libreforge.triggers.impl.TriggerShear
 import com.willfp.libreforge.triggers.impl.TriggerShearEntity
 import com.willfp.libreforge.triggers.impl.TriggerShieldBlock
 import com.willfp.libreforge.triggers.impl.TriggerShootBow
+import com.willfp.libreforge.triggers.impl.TriggerSitOnCushion
 import com.willfp.libreforge.triggers.impl.TriggerSmelt
 import com.willfp.libreforge.triggers.impl.TriggerSmithItem
 import com.willfp.libreforge.triggers.impl.TriggerStartSwimming
@@ -290,6 +291,7 @@ object Triggers : AliasedRegistry<Trigger>() {
         register(TriggerShearEntity)
         register(TriggerShieldBlock)
         register(TriggerShootBow)
+        register(TriggerSitOnCushion)
         register(TriggerSmithItem)
         register(TriggerSmelt)
         register(TriggerStartSwimming)
