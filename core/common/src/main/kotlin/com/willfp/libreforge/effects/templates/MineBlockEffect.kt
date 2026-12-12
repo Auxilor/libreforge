@@ -4,6 +4,7 @@ import com.willfp.eco.core.config.interfaces.Config
 import com.willfp.eco.util.runExempted
 import com.willfp.eco.util.simplify
 import com.willfp.libreforge.BlockBreaker
+import com.willfp.libreforge.BonemealedBlocks
 import com.willfp.libreforge.Regions
 import com.willfp.libreforge.effects.Effect
 import com.willfp.libreforge.plugin
@@ -131,13 +132,19 @@ abstract class MineBlockEffect<T : Any>(id: String) : Effect<T>(id) {
         val reachable = blocks.filter { Regions.canReach(it.location) }
 
         if (plugin.configYml.getBool("effects.use-setblock-break")) {
-            reachable.forEach { it.type = Material.AIR }
+            reachable.forEach { block ->
+                block.type = Material.AIR
+                BonemealedBlocks.clear(block)
+            }
             return
         }
 
         if (mode == PreventTriggerMode.ALL) {
             val tool = this.inventory.itemInMainHand
-            reachable.forEach { it.breakNaturally(tool) }
+            reachable.forEach { block ->
+                block.breakNaturally(tool)
+                BonemealedBlocks.clear(block)
+            }
             return
         }
 

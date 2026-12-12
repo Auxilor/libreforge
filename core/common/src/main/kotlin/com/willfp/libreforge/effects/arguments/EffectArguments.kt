@@ -12,6 +12,7 @@ import com.willfp.libreforge.effects.arguments.impl.ArgumentEvery
 import com.willfp.libreforge.effects.arguments.impl.ArgumentPointCost
 import com.willfp.libreforge.effects.arguments.impl.ArgumentPrice
 import com.willfp.libreforge.effects.arguments.impl.ArgumentRequire
+import com.willfp.libreforge.effects.arguments.impl.ArgumentUseLimit
 
 object EffectArguments : Registry<EffectArgument<*>>() {
     /**
@@ -58,5 +59,6 @@ object EffectArguments : Registry<EffectArgument<*>>() {
         register(ArgumentPointCost)
         register(ArgumentPrice)
         register(ArgumentRequire)
+        register(ArgumentUseLimit)
     }
 }
