@@ -73,6 +73,7 @@ import com.willfp.libreforge.integrations.tmmobcoins.TMMobcoinsIntegration
 import com.willfp.libreforge.integrations.ultimatemobcoins.UltimateMobCoinsIntegration
 import com.willfp.libreforge.integrations.vault.VaultIntegration
 import com.willfp.libreforge.integrations.votifier.VotifierIntegration
+import com.willfp.libreforge.integrations.worldedit.WorldEditIntegration
 import com.willfp.libreforge.integrations.worldguard.WorldGuardIntegration
 import com.willfp.libreforge.integrations.xiaomomiplugins.customcrops.CustomCropsIntegration
 import com.willfp.libreforge.integrations.pyrofishingpro.PyroFishingProIntegration
@@ -280,6 +281,8 @@ class LibreforgeSpigotPlugin : EcoPlugin() {
             IntegrationLoader("TMMobcoins") { TMMobcoinsIntegration.load(this) },
             IntegrationLoader("Vault") { VaultIntegration.load(this) },
             IntegrationLoader("WorldGuard") { WorldGuardIntegration.load(this) },
+            IntegrationLoader("WorldEdit") { WorldEditIntegration("WorldEdit").load(this) },
+            IntegrationLoader("FastAsyncWorldEdit") { WorldEditIntegration("FastAsyncWorldEdit").load(this) },
             IntegrationLoader("TAB") { TabIntegration.load(this) },
             IntegrationLoader("Terra") { TerraIntegration.load(this) },
             IntegrationLoader("TerraformGenerator") { TerraformGeneratorIntegration.load(this) },
