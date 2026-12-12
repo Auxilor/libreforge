@@ -53,6 +53,8 @@ import com.willfp.libreforge.effects.impl.EffectClearInvulnerability
 import com.willfp.libreforge.effects.impl.EffectCloseInventory
 import com.willfp.libreforge.effects.impl.EffectCondenseItems
 import com.willfp.libreforge.effects.impl.EffectConsumeHeldItem
+import com.willfp.libreforge.effects.impl.EffectContainerAddItem
+import com.willfp.libreforge.effects.impl.EffectContainerRemoveItem
 import com.willfp.libreforge.effects.impl.EffectCopyItem
 import com.willfp.libreforge.effects.impl.EffectCreateBossBar
 import com.willfp.libreforge.effects.impl.EffectCreateExplosion
@@ -599,6 +601,8 @@ object Effects : AliasedRegistry<Effect<*>>() {
         register(EffectClearInventory)
         register(EffectCloseInventory)
         register(EffectConsumeHeldItem)
+        register(EffectContainerAddItem)
+        register(EffectContainerRemoveItem)
         register(EffectCopyItem)
         register(EffectCreateBossBar)
         register(EffectCreateExplosion)
