@@ -9,6 +9,8 @@ import com.willfp.libreforge.triggers.impl.TriggerAltClick
 import com.willfp.libreforge.triggers.impl.TriggerBite
 import com.willfp.libreforge.triggers.impl.TriggerBlockItemDrop
 import com.willfp.libreforge.triggers.impl.TriggerBlockXpDrop
+import com.willfp.libreforge.triggers.impl.TriggerConsumeBrewingFuel
+import com.willfp.libreforge.triggers.impl.TriggerConsumeCookingFuel
 import com.willfp.libreforge.triggers.impl.TriggerEntityXpDrop
 import com.willfp.libreforge.triggers.impl.TriggerBoneMealCrop
 import com.willfp.libreforge.triggers.impl.TriggerBowAttack
@@ -101,6 +103,7 @@ import com.willfp.libreforge.triggers.impl.TriggerShear
 import com.willfp.libreforge.triggers.impl.TriggerShearEntity
 import com.willfp.libreforge.triggers.impl.TriggerShieldBlock
 import com.willfp.libreforge.triggers.impl.TriggerShootBow
+import com.willfp.libreforge.triggers.impl.TriggerSitOnCushion
 import com.willfp.libreforge.triggers.impl.TriggerSmelt
 import com.willfp.libreforge.triggers.impl.TriggerSmithItem
 import com.willfp.libreforge.triggers.impl.TriggerStartSwimming
@@ -191,6 +194,8 @@ object Triggers : AliasedRegistry<Trigger>() {
     }
 
     init {
+        register(TriggerConsumeBrewingFuel)
+        register(TriggerConsumeCookingFuel)
         register(TriggerGroupCustom)
         register(TriggerGroupStatic)
         register(TriggerGroupGlobalStatic)
@@ -286,6 +291,7 @@ object Triggers : AliasedRegistry<Trigger>() {
         register(TriggerShearEntity)
         register(TriggerShieldBlock)
         register(TriggerShootBow)
+        register(TriggerSitOnCushion)
         register(TriggerSmithItem)
         register(TriggerSmelt)
         register(TriggerStartSwimming)

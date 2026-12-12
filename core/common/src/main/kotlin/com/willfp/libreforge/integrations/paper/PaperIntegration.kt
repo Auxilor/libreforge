@@ -10,6 +10,7 @@ import com.willfp.libreforge.integrations.paper.impl.ConditionInLava
 import com.willfp.libreforge.integrations.paper.impl.ConditionInRain
 import com.willfp.libreforge.integrations.paper.impl.EffectDropPickupItem
 import com.willfp.libreforge.integrations.paper.impl.EffectElytraBoostSaveChance
+import com.willfp.libreforge.integrations.paper.impl.EffectExtraCompostLayerChance
 import com.willfp.libreforge.integrations.paper.impl.EffectSendMinimessage
 import com.willfp.libreforge.integrations.paper.impl.TriggerBeaconEffect
 import com.willfp.libreforge.integrations.paper.impl.TriggerCompostItem
@@ -28,6 +29,7 @@ object PaperIntegration : LoadableIntegration {
             Triggers.register(TriggerSwing)
         }
 
+        Effects.register(EffectExtraCompostLayerChance)
         Effects.register(EffectSendMinimessage)
         Conditions.register(ConditionInBubble)
         Conditions.register(ConditionInLava)

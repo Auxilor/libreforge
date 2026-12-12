@@ -255,6 +255,7 @@ class LibreforgeSpigotPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         val listeners = mutableListOf<Listener>(
+            WorkstationUsers,
             BonemealedBlocks,
             EffectDataFixer,
             ItemRefreshListener,
