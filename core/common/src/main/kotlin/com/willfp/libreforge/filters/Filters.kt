@@ -26,6 +26,7 @@ import com.willfp.libreforge.filters.impl.FilterBelowHealth
 import com.willfp.libreforge.filters.impl.FilterBelowHunger
 import com.willfp.libreforge.filters.impl.FilterBlockUsed
 import com.willfp.libreforge.filters.impl.FilterBlocks
+import com.willfp.libreforge.filters.impl.FilterBonemealed
 import com.willfp.libreforge.filters.impl.FilterDamageCause
 import com.willfp.libreforge.filters.impl.FilterEnchant
 import com.willfp.libreforge.filters.impl.FilterEntities
@@ -127,6 +128,7 @@ object Filters : AliasedRegistry<Filter<*, *>>() {
         register(FilterBelowHunger)
         register(FilterBlockUsed)
         register(FilterBlocks)
+        register(FilterBonemealed)
         register(FilterDamageCause)
         register(FilterEnchant)
         register(FilterEntities)
