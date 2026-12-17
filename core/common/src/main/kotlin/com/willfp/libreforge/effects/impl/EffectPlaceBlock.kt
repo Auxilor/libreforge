@@ -2,20 +2,35 @@ package com.willfp.libreforge.effects.impl
 
 import com.willfp.eco.core.blocks.Blocks
 import com.willfp.eco.core.config.interfaces.Config
+import com.willfp.eco.core.integrations.antigrief.AntigriefManager
 import com.willfp.libreforge.ArgType
 import com.willfp.libreforge.NoCompileData
+import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
+import com.willfp.libreforge.effects.Effect
 import com.willfp.libreforge.getFormattedString
 import com.willfp.libreforge.getIntFromExpression
 import com.willfp.libreforge.getOrNull
 import com.willfp.libreforge.plugin
-import com.willfp.libreforge.effects.Effect
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import org.bukkit.GameMode
+import org.bukkit.Location
+import org.bukkit.Tag
+import org.bukkit.block.Block
+import org.bukkit.entity.HumanEntity
+import org.bukkit.entity.LivingEntity
+import org.bukkit.entity.Player
+import org.bukkit.event.player.PlayerInteractEvent
+import org.bukkit.util.BoundingBox
 
 object EffectPlaceBlock : Effect<NoCompileData>("place_block") {
     override val description = "Places a block at the trigger location, optionally reverting it after a duration."
     override val categories = setOf("world")
+
+    override val additionalInfo = listOf(
+        "With use_blockface, nothing is placed (and no price is paid) if no block was clicked, the space is occupied, or the player can't build there."
+    )
 
     override val parameters = setOf(
         TriggerParameter.LOCATION
@@ -34,10 +49,16 @@ object EffectPlaceBlock : Effect<NoCompileData>("place_block") {
             type = ArgType.EXPRESSION,
             example = "20 * %level%"
         )
+        optional(
+            "use_blockface",
+            description = "Whether to place the block against the face of the block the player clicked, like normal block placement. Requires a click trigger, such as click_block or alt_click.",
+            type = ArgType.BOOLEAN,
+            default = "false"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val location = data.location ?: return false
+        val location = resolveLocation(config, data) ?: return false
         val block = location.block
         val toPlace = Blocks.lookup(config.getFormattedString("block", data))
         val duration = config.getOrNull("duration") { getIntFromExpression(it, data) }
@@ -62,4 +83,36 @@ object EffectPlaceBlock : Effect<NoCompileData>("place_block") {
 
         return true
     }
+
+    private fun resolveLocation(config: Config, data: TriggerData): Location? =
+        if (config.getBool("use_blockface")) {
+            resolveClickedFace(data)?.location
+        } else {
+            data.location
+        }
+
+    private fun resolveClickedFace(data: TriggerData): Block? {
+        val event = data.event as? PlayerInteractEvent
+        val clicked = event?.clickedBlock ?: return null
+
+        val target = if (Tag.REPLACEABLE.isTagged(clicked.type)) {
+            clicked
+        } else {
+            clicked.getRelative(event.blockFace)
+        }
+
+        return target.takeIf { canPlaceAt(event.player, it) }
+    }
+
+    private fun canPlaceAt(player: Player, target: Block): Boolean =
+        target.y in target.world.minHeight until target.world.maxHeight
+                && Regions.canReach(target.location)
+                && Tag.REPLACEABLE.isTagged(target.type)
+                && !isObstructed(target)
+                && AntigriefManager.canPlaceBlock(player, target)
+
+    private fun isObstructed(target: Block): Boolean =
+        target.world.getNearbyEntities(BoundingBox.of(target)) {
+            it is LivingEntity && (it as? HumanEntity)?.gameMode != GameMode.SPECTATOR
+        }.isNotEmpty()
 }
