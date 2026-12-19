@@ -13,7 +13,7 @@ import com.willfp.libreforge.arguments
 import com.willfp.libreforge.conditions.Condition
 import com.willfp.libreforge.get
 
-object ConditionNearEntity : Condition<Collection<TestableEntity>>("near_entity") {
+object ConditionNearEntity : Condition<Lazy<List<TestableEntity>>>("near_entity") {
     override val description = "Passes when the specified number of matching entities are within the given radius."
     override val categories = setOf("entity")
 
@@ -43,7 +43,7 @@ object ConditionNearEntity : Condition<Collection<TestableEntity>>("near_entity"
         dispatcher: Dispatcher<*>,
         config: Config,
         holder: ProvidedHolder,
-        compileData: Collection<TestableEntity>
+        compileData: Lazy<List<TestableEntity>>
     ): Boolean {
         val location = dispatcher.location ?: return false
         val radius = config.getDoubleFromExpression("radius", dispatcher.get())
@@ -55,15 +55,15 @@ object ConditionNearEntity : Condition<Collection<TestableEntity>>("near_entity"
         // Default to require there to be at least 1 entity if no minimum is defined by the user.
         val nearbyEntityMinimumRequirement = config.getIntFromExpression("amount", dispatcher.get()).coerceAtLeast(1)
         val nearbyEntitiesWhichMatchCriteria = location.world.getNearbyEntities(location, radius, radius, radius).count {
-            compileData.any { test -> test.matches(it) }
+            compileData.value.any { test -> test.matches(it) }
         }
 
         return nearbyEntitiesWhichMatchCriteria >= nearbyEntityMinimumRequirement
     }
 
-    override fun makeCompileData(config: Config, context: ViolationContext): Collection<TestableEntity> {
-        return config.getStrings("entities").map {
-            Entities.lookup(it)
-        }.filterNot { it is EmptyTestableEntity }
+    override fun makeCompileData(config: Config, context: ViolationContext): Lazy<List<TestableEntity>> {
+        return lazy {
+            config.getStrings("entities").map { Entities.lookup(it) }.filterNot { it is EmptyTestableEntity }
+        }
     }
 }
