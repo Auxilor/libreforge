@@ -3,7 +3,7 @@ title: "Custom Arguments"
 sidebar_position: 10
 ---
 
-Custom arguments let you bundle a **condition** and a set of **effects** into a reusable effect argument, so you can share common logic between effects. They are handy for richer messages or adding sounds to make actions more immersive. Each custom argument is a config file, and you call it with a `custom_` prefix. This page covers creating one, naming it, its structure, and how to use it.
+Custom arguments let you bundle a **condition** and a set of **effects** into a reusable effect argument, so you can share common logic between effects. They are handy for richer messages or adding sounds to make actions more immersive. Each custom argument is a config file, and you call it with a `custom_` prefix. This page covers making one from scratch.
 
 ## Quick start
 
@@ -39,18 +39,18 @@ is-met:
   - id: above_magic
     args:
       type: mana
-      amount: "%amount%" # %amount% comes from where the argument is called
+      amount: "%amount%" # %amount% comes from where the argument is called.
 
 # === if-met / if-not-met: the effects for each outcome ===
-if-met: # Runs when is-met passes
+if-met: # Runs when is-met passes.
   - id: give_magic
     args:
       type: mana
       amount: "- %amount%"
   - id: send_message
     args:
-      message: "-%amount% %ecoskills_mana_name% &f(%reason%)" # %reason% also comes from the call
-if-not-met: [ ] # Runs when is-met fails; leave empty for nothing
+      message: "-%amount% %ecoskills_mana_name% &f(%reason%)" # %reason% also comes from the call.
+if-not-met: [ ] # Runs when is-met fails. Leave empty for nothing.
 ```
 
 ### is-met
@@ -62,7 +62,7 @@ is-met:
   - id: above_magic
     args:
       type: mana
-      amount: "%amount%" # Values passed in at the call site are available as placeholders
+      amount: "%amount%" # Values passed in at the call site are available as placeholders.
 ```
 
 ### if-met / if-not-met
@@ -70,12 +70,12 @@ is-met:
 The effects to run depending on the outcome of `is-met`. Leave `if-not-met` as `[ ]` to do nothing when the condition fails.
 
 ```yaml
-if-met: # Effects to run when the condition is met
+if-met: # Effects to run when the condition is met.
   - id: give_magic
     args:
       type: mana
       amount: "- %amount%"
-if-not-met: [ ] # Effects to run when the condition is not met
+if-not-met: [ ] # Effects to run when the condition is not met.
 ```
 
 :::danger Effects are their own system
@@ -91,9 +91,9 @@ Call a custom argument like a normal argument, but with a `custom_` prefix. Any 
 
 ```yaml
 args:
-  custom_named_mana: # Calls arguments/named_mana.yml
-    amount: 10 # Available as %amount% inside the argument
-    reason: Instant Transmission # Available as %reason% inside the argument
+  custom_named_mana: # Calls arguments/named_mana.yml.
+    amount: 10 # Available as %amount% inside the argument.
+    reason: Instant Transmission # Available as %reason% inside the argument.
 ```
 
 :::tip Troubleshooting
@@ -109,3 +109,4 @@ args:
 - **Effects:** [Configuring an Effect](configuring-an-effect) for the conditions and effects inside an argument.
 - **Chains:** [Configuring an Effect Chain](configuring-a-chain) for another way to reuse complex logic.
 - **Placeholders:** [Custom Placeholders](custom-placeholders) to share values across configs.
+- **Defaults:** the shipped configs live [here](https://github.com/Auxilor/libreforge/tree/master/core/common/src/main/resources/arguments).
