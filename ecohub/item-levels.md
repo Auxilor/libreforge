@@ -3,7 +3,7 @@ title: "Item Levels"
 sidebar_position: 11
 ---
 
-Item levels let an item gain **XP** and **level up** as it is used, instead of having a value set directly. Each item level is a config file that defines how much XP each level needs and what happens on level-up, and you grant XP with the `level_item` **effect**, or set the level directly with `set_item_level`. This page covers creating one, naming it, its structure, and the placeholders it exposes.
+Item levels let an item gain **XP** and **level up** as it is used, instead of having a value set directly. Each item level is a config file that defines how much XP each level needs and what happens on level-up, and you grant XP with the `level_item` **effect**, or set the level directly with `set_item_level`. This page covers making one from scratch.
 
 ## Quick start
 
@@ -37,8 +37,8 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 # === XP requirements: how much XP each level needs ===
 # Option 1: a formula for infinite levels
-xp-formula: (2 ^ %level%) * 25 # XP needed for the next level; %level% is the current level
-max-level: 10 # Optional; the maximum level
+xp-formula: (2 ^ %level%) * 25 # XP needed for the next level; %level% is the current level.
+max-level: 10 # Optional. The maximum level.
 
 # Option 2: a fixed list instead of xp-formula, one entry per level
 # requirements:
@@ -48,7 +48,7 @@ max-level: 10 # Optional; the maximum level
 #   - 400
 
 # === Level-up effects: what runs when the item levels up ===
-level-up-effects: # %level% is the level the item reached
+level-up-effects: # %level% is the level the item reached.
   - id: send_message
     args:
       message: "&fYou leveled up to &a%level%&f!"
@@ -64,12 +64,12 @@ level-up-effects: # %level% is the level the item reached
 There are two ways to set how much XP each level needs: a formula for infinite levels, or a fixed list. Use one or the other.
 
 ```yaml
-xp-formula: (2 ^ %level%) * 25 # XP needed for the next level; %level% is the current level
-max-level: 10 # Optional; the maximum level
+xp-formula: (2 ^ %level%) * 25 # XP needed for the next level; %level% is the current level.
+max-level: 10 # Optional. The maximum level.
 ```
 
 ```yaml
-requirements: # XP for each level, in order; the list length sets the max level
+requirements: # XP for each level, in order. The list length sets the max level.
   - 50
   - 100
   - 200
@@ -120,10 +120,10 @@ item:
 slot: mainhand
 
 effects:
-  - id: level_item # Grants XP to the item level
+  - id: level_item # Grants XP to the item level.
     args:
-      id: example # The item level ID (the level file name without .yml)
-      xp: "%v%" # XP granted per trigger; %v% is the trigger value
+      id: example # The item level ID (the level file name without .yml).
+      xp: "%v%" # XP granted per trigger; %v% is the trigger value.
     triggers:
       - mine_block
 
@@ -136,7 +136,7 @@ To set an item straight to a level instead of granting XP towards it, use `set_i
 effects:
   - id: set_item_level
     args:
-      id: example # The item level ID (the level file name without .yml)
+      id: example # The item level ID (the level file name without .yml).
       level: 5 # The level to set the item to. Supports expressions.
     triggers:
       - some_trigger
@@ -167,3 +167,4 @@ Swap `<id>` for your item level's ID. Add `_numeral` to the end of any placehold
 - **Effects:** [Configuring an Effect](configuring-an-effect) to build the `level_item` effect and your level-up effects.
 - **Points:** [The Points System](points) for the related per-item data system.
 - **Placeholders:** [Custom Placeholders](custom-placeholders) to reuse level expressions across configs.
+- **Defaults:** the shipped configs live [here](https://github.com/Auxilor/libreforge/tree/master/core/common/src/main/resources/levels).

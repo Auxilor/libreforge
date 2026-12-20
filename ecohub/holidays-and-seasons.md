@@ -3,7 +3,7 @@ title: "Holidays and Seasons"
 sidebar_position: 13
 ---
 
-Holidays and seasons let you run effects on **real-world dates**, like double XP on Christmas Day or a summer shop. You define each one in a config file, and libreforge gives it a **condition**, a **filter**, and **start and end triggers** you can use anywhere. This page covers creating one, naming it, the date options, and the components each one gets.
+Holidays and seasons let you run effects on **real-world dates**, like double XP on Christmas Day or a summer shop. You define each one in a config file, and libreforge gives it a **condition**, a **filter**, and **start and end triggers** you can use anywhere. This page covers making one from scratch.
 
 ## Quick start
 
@@ -37,16 +37,16 @@ Every option you set must match for the holiday to be on. A list matches if any 
 ```yaml
 holidays:
   - id: christmas_day # === Dates ===
-    date: "12-25" # The same day every year
+    date: "12-25" # The same day every year.
 
   - id: thanksgiving # === Calendar options ===
-    month: november # Month names or numbers
-    day_of_week: thursday # Day names or numbers (1 = Monday ... 7 = Sunday)
-    week: 4 # The fourth Thursday of the month
+    month: november # Month names or numbers.
+    day_of_week: thursday # Day names or numbers (1 = Monday ... 7 = Sunday).
+    week: 4 # The fourth Thursday of the month.
 
   - id: black_friday # === Offset ===
-    date: "%thanksgiving%" # Whenever the thanksgiving holiday is on
-    date_offset: 1 # One day later
+    date: "%thanksgiving%" # Whenever the thanksgiving holiday is on.
+    date_offset: 1 # One day later.
 ```
 
 ### Dates
@@ -65,12 +65,12 @@ Set `date` for one date, or `dates` for a list. Always quote dates.
 
 ```yaml
 - id: diwali
-  dates: # Dates that can't be calculated, like those on lunar calendars
+  dates: # Dates that can't be calculated, like those on lunar calendars.
     - "2026-11-08"
     - "2027-10-29"
 
 - id: advent
-  date: "%advent_sunday%..%christmas_eve%" # From one holiday to another
+  date: "%advent_sunday%..%christmas_eve%" # From one holiday to another.
 ```
 
 ### Calendar options
@@ -85,10 +85,10 @@ Set `date` for one date, or `dates` for a list. Always quote dates.
 - id: memorial_day
   month: may
   day_of_week: monday
-  week: last # The last Monday in May
+  week: last # The last Monday in May.
 
 - id: advent_sunday
-  date: "11-27..12-03" # Options combine with dates too
+  date: "11-27..12-03" # Options combine with dates too.
   day_of_week: sunday
 ```
 
@@ -99,11 +99,11 @@ Set `date` for one date, or `dates` for a list. Always quote dates.
 ```yaml
 - id: good_friday
   date: "%easter%"
-  date_offset: -2 # Two days before Easter Sunday
+  date_offset: -2 # Two days before Easter Sunday.
 
 - id: twelve_days_of_christmas
   date: "%christmas_day%"
-  date_offset: 0..11 # Christmas Day and the 11 days after it
+  date_offset: 0..11 # Christmas Day and the 11 days after it.
 ```
 
 ## Seasons
@@ -163,3 +163,4 @@ Dates are worked out in the timezone set by `dates.timezone` in `config.yml`, e.
 - **Conditions:** [Configuring a Condition](configuring-a-condition) to run effects only on a holiday.
 - **Effects:** [Configuring an Effect](configuring-an-effect) to build what happens on the day.
 - **Placeholders:** [Custom Placeholders](custom-placeholders) to show different values in a season.
+- **Defaults:** the shipped configs live [here](https://github.com/Auxilor/libreforge/blob/master/core/common/src/main/resources/holidays.yml) and [here](https://github.com/Auxilor/libreforge/blob/master/core/common/src/main/resources/seasons.yml).

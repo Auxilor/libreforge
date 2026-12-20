@@ -21,14 +21,14 @@ You don't specify triggers in the chain itself; those are handled by the `run_ch
 
 ```yaml
 chains:
-  - id: mining_effect # The unique ID used to reference this chain
-    effects: # The effects to run in the chain
-      - id: play_sound # First effect: play a sound
+  - id: mining_effect # The unique ID used to reference this chain.
+    effects: # The effects to run in the chain.
+      - id: play_sound # First effect: play a sound.
         args:
           sound: BLOCK_AMETHYST_CLUSTER_BREAK
           pitch: 0.7
           volume: 10
-      - id: spawn_particle # Second effect: spawn particles
+      - id: spawn_particle # Second effect: spawn particles.
         args:
           particle: soul
           amount: 10
@@ -49,8 +49,8 @@ To call a reusable chain, use the `run_chain` effect. Triggers, filters, and [op
 ```yaml
 - id: run_chain
   args:
-    chain: mining_effect # The ID of the chain to run
-    chance: 50 * (%player_health% / 20) # Optional args are supported here
+    chain: mining_effect # The ID of the chain to run.
+    chance: 50 * (%player_health% / 20) # Optional args are supported here.
     cooldown: 2
   triggers:
     - mine_block
@@ -70,7 +70,7 @@ You can pass custom arguments into a chain using `chain_args`. These are availab
   args:
     chain: <chain id>
     chain_args:
-      strength: "%player_y% * 100" # Referenced as %strength% inside the chain
+      strength: "%player_y% * 100" # Referenced as %strength% inside the chain.
 ```
 
 ## Inline chains
@@ -87,14 +87,14 @@ effects:
         - emerald_ore
         - ancient_debris
     args:
-      every: 3 # Optional args are supported here too
+      every: 3 # Optional args are supported here too.
     effects:
-      - id: play_sound # First effect: play a sound
+      - id: play_sound # First effect: play a sound.
         args:
           sound: BLOCK_AMETHYST_CLUSTER_BREAK
           pitch: 0.7
           volume: 10
-      - id: spawn_particle # Second effect: spawn particles
+      - id: spawn_particle # Second effect: spawn particles.
         args:
           particle: soul
           amount: 10
@@ -121,7 +121,7 @@ effects:
   - triggers:
       - alt_click
     args:
-      run-type: random # The run type: normal, cycle, or random
+      run-type: random # The run type: normal, cycle, or random.
       chance: 30
     effects:
       - <effect 1>
@@ -143,11 +143,11 @@ effects:
       - id: drop_item
         args:
           item: diamond
-        weight: 10 # Lower weight = less likely to be chosen
+        weight: 10 # Lower weight = less likely to be chosen.
       - id: drop_item
         args:
           item: iron_ingot
-        weight: 60 # Higher weight = more likely to be chosen
+        weight: 60 # Higher weight = more likely to be chosen.
 ```
 
 Weight is calculated as `<weight of element> / <sum of all weights>`.

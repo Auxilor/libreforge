@@ -3,7 +3,7 @@ title: "Custom Placeholders"
 sidebar_position: 8
 ---
 
-Custom placeholders let you reuse a **value**, a **math expression**, or a **conditional** lookup, and share data between plugins. You define them in one file and reference them as `%libreforge_<id>%`, with full PlaceholderAPI support. This page covers creating one, naming it, and the three kinds of placeholder you can build.
+Custom placeholders let you reuse a **value**, a **math expression**, or a **conditional** lookup, and share data between plugins. You define them in one file and reference them as `%libreforge_<id>%`, with full PlaceholderAPI support. This page covers making one from scratch.
 
 ## Quick start
 
@@ -31,15 +31,15 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 ```yaml
 placeholders:
   - id: "example_placeholder" # === Static value ===
-    value: "This is an example placeholder!" # The value returned
+    value: "This is an example placeholder!" # The value returned.
 
   - id: "example_expression_placeholder" # === Expression value ===
-    value: "%level% * 2" # Math expressions are fully supported
+    value: "%level% * 2" # Math expressions are fully supported.
 
   - id: "conditional_placeholder" # === Conditional value ===
-    default: 5 # Optional; the value when no conditions match
+    default: 5 # Optional. The value when no conditions match.
     values:
-      - conditions: # Full condition system support
+      - conditions: # Full condition system support.
           - id: has_permission
             args:
               permission: "ecomc.rank.netherite"
@@ -57,7 +57,7 @@ The simplest placeholder returns a fixed string or number.
 
 ```yaml
 - id: "example_placeholder"
-  value: "This is an example placeholder!" # Returned as-is
+  value: "This is an example placeholder!" # Returned as-is.
 ```
 
 ### Expression value
@@ -66,7 +66,7 @@ A `value` can be a math expression, resolved each time the placeholder is read.
 
 ```yaml
 - id: "example_expression_placeholder"
-  value: "%level% * 2" # Math expressions are fully supported
+  value: "%level% * 2" # Math expressions are fully supported.
 ```
 
 ### Conditional value
@@ -75,7 +75,7 @@ Use `values` to return different results based on conditions, with an optional `
 
 ```yaml
 - id: "conditional_placeholder"
-  default: 5 # Optional; used when no conditions match
+  default: 5 # Optional. Used when no conditions match.
   values:
     - conditions:
         - id: has_permission
@@ -108,3 +108,4 @@ The `conditions` used in a conditional placeholder are configured the same way e
 - **Conditions:** [Configuring a Condition](configuring-a-condition) for conditional placeholder values.
 - **Arguments:** [Custom Arguments](custom-arguments) to reuse effect logic, not just values.
 - **Points:** [The Points System](points) for per-player data you can read in placeholders.
+- **Defaults:** the shipped configs live [here](https://github.com/Auxilor/libreforge/blob/master/core/common/src/main/resources/placeholders.yml).
