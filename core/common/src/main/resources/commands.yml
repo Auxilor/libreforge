@@ -3,7 +3,7 @@
 # - <player>: required player argument
 # - <value>: required numeric argument
 # - [value]: optional numeric argument
-# Value args are exposed as %value% / %trigger_value% and %text% (when provided)
+# Value args are exposed as %value% / %trigger_value%
 
 commands:
   - id: "example_command" # Unique ID for this command
