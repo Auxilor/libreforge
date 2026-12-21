@@ -570,32 +570,23 @@ internal class HolderState(
      * Apply everything marked. Returns true if some work was held back by rate limiting.
      */
     fun update(tick: Int, now: Long, settings: HolderStates.Settings): Boolean {
-        if (resetPending) {
+        val isResetting = resetPending
+        if (isResetting) {
             reset()
         }
 
         val clickHeldBack = applyPendingClick(now, settings)
         val askHeldBack = reaskDirtyProviders(tick, now, settings)
 
-        val diff = classifyPendingProviders()
-        fireHolderEvents(diff)
-
         val fullConditionPass = conditionDirtyAll
-        val toEvaluate = takeHoldersToEvaluate(diff)
+        val effectsChanged = enableAndDisablePending()
 
-        // A handler may have removed this state (e.g. kicked the player); its effects are already disabled.
+        if (isResetting && effectsChanged) {
+            settleHolders(tick, now, settings)
+        }
+
         if (isRemoved) {
             return false
-        }
-
-        val delta = effectDelta(diff, evaluateAll(toEvaluate))
-
-        if (!applyDelta(delta)) {
-            return false
-        }
-
-        if (delta.disables.isNotEmpty() || delta.enables.isNotEmpty() || diff.holdersChanged) {
-            rebuildProvidedActiveEffects()
         }
 
         runSlowPasses(tick)
@@ -607,6 +598,40 @@ internal class HolderState(
         }
 
         return clickHeldBack || askHeldBack
+    }
+
+    private fun enableAndDisablePending(): Boolean {
+        val diff = classifyPendingProviders()
+        fireHolderEvents(diff)
+
+        val toEvaluate = takeHoldersToEvaluate(diff)
+
+        // A handler may have removed this state (e.g. kicked the player); its effects are already disabled.
+        if (isRemoved) {
+            return false
+        }
+
+        val delta = effectDelta(diff, evaluateAll(toEvaluate))
+
+        val effectsChanged = delta.disables.isNotEmpty() || delta.enables.isNotEmpty()
+        if (applyDelta(delta) && (effectsChanged || diff.holdersChanged)) {
+            rebuildProvidedActiveEffects()
+        }
+
+        return effectsChanged && !isRemoved
+    }
+
+    private fun settleHolders(tick: Int, now: Long, settings: HolderStates.Settings) {
+        repeat(MAX_SETTLE_PASSES) {
+            markProviders(registeredHolderProviders)
+            conditionDirtyAll = true
+            bypassCooldown = true
+            reaskDirtyProviders(tick, now, settings)
+
+            if (!enableAndDisablePending()) {
+                return
+            }
+        }
     }
 
     /**
@@ -1146,6 +1171,9 @@ internal class HolderState(
 
 // Beyond this, pending scopes collapse to a full re-ask, which is cheaper than matching them all.
 private const val MAX_PENDING_SCOPES = 32
+
+// Holders can depend on effects (e.g. add_stat), and health is clamped if they are late by a tick.
+private const val MAX_SETTLE_PASSES = 5
 
 private val ProvidedHolder.slotType
     get() = (this as? SlotItemProvidedHolder<*>)?.slotType
