@@ -70,6 +70,47 @@ Filters narrow down when an effect activates by restricting the trigger to speci
         - deepslate_diamond_ore
 ```
 
+### Damage causes and damage types
+
+Two filters separate one kind of damage from another. They read different things, and you can use both on one effect.
+
+| | `damage_cause` | `damage_type` |
+| --- | --- | --- |
+| **What it reads** | How the server dealt the damage | The custom type that an effect gave the damage |
+| **Who sets it** | The server | You, with the `damage_type` argument on a damage effect |
+| **Values** | A fixed list, e.g. `FALL`, `FIRE_TICK`, `ENTITY_ATTACK` | Any ID you choose, e.g. `ice`, `bleed` |
+| **Normal hits, falls and fire** | Always have a cause | Never have a type |
+| **Use it for** | Reducing fall damage | Boosting your own ice damage |
+
+Set the type on the effect that deals the damage, then filter for it on another effect:
+
+```yaml
+effects:
+  - id: damage_victim
+    args:
+      damage: 4
+      use_source: true # Needed here, because melee_attack only fires for damage from an attacker.
+      damage_type: ice # Any ID you choose.
+    triggers:
+      - click_entity
+
+  - id: damage_multiplier
+    args:
+      multiplier: 1.5
+    triggers:
+      - melee_attack
+    filters:
+      damage_type: # Only boosts ice damage. Use not_damage_type to boost everything else.
+        - ice
+```
+
+:::info Good to know
+- The `bleed` effect has the type `bleed` unless you set another one. Other damage effects have no type unless you set one.
+- Setting a damage type does not change the damage cause. Damage from effects has the cause `CUSTOM`, or `ENTITY_ATTACK` with `use_source: true`.
+- Effects with `true_damage: true` take health directly, so no damage trigger fires and neither filter can see them.
+- These are not Minecraft's own damage types from datapacks.
+:::
+
 ## Conditions
 
 Conditions are requirements that must be met for the effect to activate. They check things like the player's Y level, the world they are in, whether they have a permission, and more. As well as each effect holder (e.g. Talisman, Reforge, Enchant) having its own conditions, you can specify a list of effect-specific conditions that work in exactly the same way.
