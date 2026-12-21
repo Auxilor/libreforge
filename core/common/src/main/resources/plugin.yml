@@ -69,14 +69,24 @@ permissions:
       libreforge.command.trigger: true
       libreforge.command.getitemdata: true
       libreforge.command.points.*: true
+      libreforge.command.item_level.*: true
   libreforge.command.points.*:
     description: All points commands
     default: op
     children:
+      libreforge.command.points: true
       libreforge.command.points.get: true
       libreforge.command.points.give: true
       libreforge.command.points.set: true
       libreforge.command.points.take: true
+      libreforge.command.points.reset: true
+  libreforge.command.item_level.*:
+    description: All item level commands
+    default: op
+    children:
+      libreforge.command.item_level: true
+      libreforge.command.item_level.give_xp: true
+      libreforge.command.item_level.give_level: true
   libreforge.command.lrcdb:
     description: Allows the use of /lrcdb
     default: op
@@ -109,4 +119,16 @@ permissions:
     default: op
   libreforge.command.points.take:
     description: Allows the use of /libreforge points take
+    default: op
+  libreforge.command.points.reset:
+    description: Allows the use of /libreforge points reset
+    default: op
+  libreforge.command.item_level:
+    description: Allows the use of /libreforge item_level
+    default: op
+  libreforge.command.item_level.give_xp:
+    description: Allows the use of /libreforge item_level give_xp
+    default: op
+  libreforge.command.item_level.give_level:
+    description: Allows the use of /libreforge item_level give_level
     default: op
