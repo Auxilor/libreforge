@@ -16,7 +16,7 @@ libreforge ships one base command, `/libreforge`, with subcommands for reloading
 | `/libreforge item_level give_xp <player> <level_id> <amount>` | Give XP towards an [item level](item-levels) to the item in the player's main hand. | `libreforge.command.item_level.give_xp` |
 | `/libreforge item_level give_level <player> <level_id> <amount>` | Give levels of an item level to the item in the player's main hand. | `libreforge.command.item_level.give_level` |
 
-`libreforge.command.*` grants every command permission except `points reset` and the `item_level` commands, which must be granted on their own. `libreforge.*` grants every libreforge permission.
+`libreforge.command.*` grants every command permission, `libreforge.command.points.*` every points subcommand, and `libreforge.command.item_level.*` every item level subcommand. `libreforge.*` grants every libreforge permission.
 
 :::tip Reload after every edit
 Changes to libreforge's configs, such as `config.yml`, item levels and custom commands, only take effect once you run `/libreforge reload`.
