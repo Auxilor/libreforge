@@ -6,9 +6,11 @@ import com.willfp.libreforge.NoCompileData
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 
 
 object EffectDamageVictim : Effect<NoCompileData>("damage_victim") {
@@ -39,6 +41,12 @@ object EffectDamageVictim : Effect<NoCompileData>("damage_victim") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -48,12 +56,14 @@ object EffectDamageVictim : Effect<NoCompileData>("damage_victim") {
         val damage = config.getDoubleFromExpression("damage", data)
         val useSource = config.getBool("use_source")
 
-        victim.dealDamage(
-            damage,
-            source = if (useSource) player else null,
-            trueDamage = config.getBool("true_damage"),
-            checkAntigrief = false
-        )
+        victim.withDamageType(config.getDamageType()) {
+            dealDamage(
+                damage,
+                source = if (useSource) player else null,
+                trueDamage = config.getBool("true_damage"),
+                checkAntigrief = false
+            )
+        }
 
         return true
     }

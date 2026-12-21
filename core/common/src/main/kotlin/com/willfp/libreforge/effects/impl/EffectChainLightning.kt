@@ -7,10 +7,12 @@ import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.getIntFromExpression
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.entity.LivingEntity
 
 object EffectChainLightning : Effect<NoCompileData>("chain_lightning") {
@@ -56,6 +58,12 @@ object EffectChainLightning : Effect<NoCompileData>("chain_lightning") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -66,6 +74,7 @@ object EffectChainLightning : Effect<NoCompileData>("chain_lightning") {
         val player = data.player
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) player else null
+        val damageType = config.getDamageType()
 
         val hit = mutableSetOf<LivingEntity>()
         var current = startVictim
@@ -73,7 +82,7 @@ object EffectChainLightning : Effect<NoCompileData>("chain_lightning") {
         repeat(jumps) {
             hit.add(current)
             current.world.strikeLightningEffect(current.location)
-            current.dealDamage(damage, source, trueDamage)
+            current.withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
 
             if (!Regions.canReach(current.location, range)) {
                 return true

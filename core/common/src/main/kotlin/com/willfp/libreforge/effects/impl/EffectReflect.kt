@@ -6,9 +6,11 @@ import com.willfp.libreforge.NoCompileData
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.entity.LivingEntity
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 
@@ -40,6 +42,12 @@ object EffectReflect : Effect<NoCompileData>("reflect") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -48,7 +56,7 @@ object EffectReflect : Effect<NoCompileData>("reflect") {
         val reflected = event.finalDamage * config.getDoubleFromExpression("multiplier", data)
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) data.player else null
-        attacker.dealDamage(reflected, source, trueDamage)
+        attacker.withDamageType(config.getDamageType()) { dealDamage(reflected, source, trueDamage) }
         return true
     }
 }

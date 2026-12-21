@@ -6,8 +6,10 @@ import com.willfp.libreforge.NoCompileData
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 
 object EffectSmite : Effect<NoCompileData>("smite") {
     override val description = "Strikes the victim with lightning, dealing a configurable amount of damage."
@@ -37,6 +39,12 @@ object EffectSmite : Effect<NoCompileData>("smite") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -45,11 +53,13 @@ object EffectSmite : Effect<NoCompileData>("smite") {
         val useSource = config.getBool("use_source")
 
         victim.world.strikeLightningEffect(victim.location)
-        victim.dealDamage(
-            damage,
-            if (useSource) data.player else null,
-            config.getBool("true_damage")
-        )
+        victim.withDamageType(config.getDamageType()) {
+            dealDamage(
+                damage,
+                if (useSource) data.player else null,
+                config.getBool("true_damage")
+            )
+        }
 
         return true
     }
