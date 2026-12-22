@@ -17,6 +17,8 @@ import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
 import org.bukkit.entity.LivingEntity
 
+private const val MIN_PULL_DISTANCE_SQUARED = 1e-6
+
 object EffectVortex : Effect<NoCompileData>("vortex") {
     override val description = "Pulls nearby entities toward the trigger location for a duration, then deals damage to all affected entities."
     override val categories = setOf("movement", "combat")
@@ -103,21 +105,24 @@ object EffectVortex : Effect<NoCompileData>("vortex") {
         plugin.scheduler.at(origin).runTimer({ task ->
             tick++
 
-            origin.world?.getNearbyEntities(origin, radius, radius, radius)
-                ?.asSequence()
-                ?.filterIsInstance<LivingEntity>()
-                ?.filter { it != player }
-                ?.filterNot { it.hasMetadata("NPC") }
-                ?.filterNot { entity -> blacklist.any { it.matches(entity) } }
-                ?.filter { entity -> whitelist == null || whitelist.any { it.matches(entity) } }
-                ?.forEach { entity ->
-                    affected.add(entity)
-                    val pull = origin.toVector()
-                        .subtract(entity.location.toVector())
-                        .normalize()
-                        .multiply(pullStrength)
-                    entity.velocity = entity.velocity.add(pull)
-                }
+            origin.world?.run {
+                getNearbyEntities(origin, radius, radius, radius)
+                    .asSequence()
+                    .filterIsInstance<LivingEntity>()
+                    .filter { it != player }
+                    .filterNot { it.hasMetadata("NPC") }
+                    .filterNot { entity -> blacklist.any { it.matches(entity) } }
+                    .filter { entity -> whitelist == null || whitelist.any { it.matches(entity) } }
+                    .forEach { entity ->
+                        affected.add(entity)
+                        val pull = origin.toVector()
+                            .subtract(entity.location.toVector())
+
+                        if (pull.lengthSquared() >= MIN_PULL_DISTANCE_SQUARED) {
+                            entity.velocity = entity.velocity.add(pull.normalize().multiply(pullStrength))
+                        }
+                    }
+            }
 
             if (tick >= duration) {
                 affected.forEach { it.dealDamage(damage, source, trueDamage) }
