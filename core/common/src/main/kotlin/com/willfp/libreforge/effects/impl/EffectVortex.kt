@@ -8,6 +8,7 @@ import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.getFormattedStrings
 import com.willfp.libreforge.getIntFromExpression
@@ -15,6 +16,7 @@ import com.willfp.libreforge.getOrNull
 import com.willfp.libreforge.plugin
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.entity.LivingEntity
 
 private const val MIN_PULL_DISTANCE_SQUARED = 1e-6
@@ -80,6 +82,12 @@ object EffectVortex : Effect<NoCompileData>("vortex") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -91,6 +99,7 @@ object EffectVortex : Effect<NoCompileData>("vortex") {
         val pullStrength = config.getOrNull("pull_strength") { getDoubleFromExpression(it, data) } ?: 0.3
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) player else null
+        val damageType = config.getDamageType()
 
         val whitelist = config.getStringsOrNull("whitelist")?.map { Entities.lookup(it) }
         val blacklist = config.getFormattedStrings("blacklist", data).map { Entities.lookup(it) }
@@ -125,7 +134,9 @@ object EffectVortex : Effect<NoCompileData>("vortex") {
             }
 
             if (tick >= duration) {
-                affected.forEach { it.dealDamage(damage, source, trueDamage) }
+                affected.forEach {
+                    it.withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
+                }
                 task.cancel()
             }
         }, 0L, 1L)

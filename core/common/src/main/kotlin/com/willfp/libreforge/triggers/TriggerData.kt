@@ -14,6 +14,7 @@ import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.entity.Projectile
 import org.bukkit.event.Event
+import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.util.Vector
 import java.util.Objects
@@ -70,6 +71,12 @@ class TriggerData(
      */
     internal var inheritedTriggerPlaceholders: Collection<NamedValue>? = null
 
+    /*
+    The damage behind a trigger that doesn't provide its event, so that its damage type
+    can be filtered without other filters or effects being able to use the event.
+     */
+    internal var damageEvent: EntityDamageEvent? = null
+
     /**
      * Shorthand to get the item (if any) that is attached to the trigger / holder.
      */
@@ -90,6 +97,7 @@ class TriggerData(
             victim,
             block,
             event,
+            damageEvent,
             location,
             projectile,
             velocity,
@@ -147,6 +155,7 @@ class TriggerData(
         copy.holder = this.holder
         copy.originalPlayer = this.originalPlayer
         copy.inheritedTriggerPlaceholders = this.inheritedTriggerPlaceholders
+        copy.damageEvent = this.damageEvent
 
         return copy
     }

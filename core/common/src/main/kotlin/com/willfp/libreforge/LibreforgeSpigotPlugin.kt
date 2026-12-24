@@ -260,7 +260,8 @@ class LibreforgeSpigotPlugin : EcoPlugin() {
             EffectDataFixer,
             ItemRefreshListener,
             HotkeyListener,
-            BossBars
+            BossBars,
+            DamageTypes
         )
 
         listeners += HolderLifecycle.listeners()

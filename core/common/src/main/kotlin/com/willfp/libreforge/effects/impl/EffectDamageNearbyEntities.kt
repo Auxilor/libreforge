@@ -10,10 +10,12 @@ import com.willfp.libreforge.ViolationContext
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.plugin
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.entity.LivingEntity
 import java.util.UUID
 
@@ -43,6 +45,12 @@ object EffectDamageNearbyEntities : Effect<Collection<TestableEntity>>("damage_n
             description = "If true, the player is attributed as the damage source.",
             type = ArgType.BOOLEAN,
             default = "false"
+        )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
         )
         optional(
             "damage_as_player",
@@ -84,6 +92,7 @@ object EffectDamageNearbyEntities : Effect<Collection<TestableEntity>>("damage_n
         val radius = config.getDoubleFromExpression("radius", data)
         val useSource = config.getBool("use_source") || config.getBool("damage_as_player")
         val trueDamage = config.getBool("true_damage")
+        val damageType = config.getDamageType()
         val damage = config.getDoubleFromExpression("damage", data)
         val damageSelf = config.getBoolOrNull("damage_self") ?: true
 
@@ -119,13 +128,15 @@ object EffectDamageNearbyEntities : Effect<Collection<TestableEntity>>("damage_n
 
             damagedEntities.add(entity.uniqueId)
 
-            entity.dealDamage(
-                damage,
-                source = if (useSource) player else null,
-                trueDamage = trueDamage,
-                checkAntigrief = false,
-                allowSelf = damageSelf
-            )
+            entity.withDamageType(damageType) {
+                dealDamage(
+                    damage,
+                    source = if (useSource) player else null,
+                    trueDamage = trueDamage,
+                    checkAntigrief = false,
+                    allowSelf = damageSelf
+                )
+            }
         }
 
         damagedEntities.clear()

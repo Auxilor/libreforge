@@ -41,7 +41,7 @@ object TriggerEntityDamageByEntity : Trigger("entity_damage_by_entity") {
                 location = entity.location,
                 value = event.finalDamage,
                 altValue = event.getDamage(EntityDamageEvent.DamageModifier.BASE)
-            )
+            ).apply { damageEvent = event }
         )
     }
 }

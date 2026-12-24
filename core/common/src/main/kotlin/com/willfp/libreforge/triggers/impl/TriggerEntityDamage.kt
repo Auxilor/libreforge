@@ -36,7 +36,7 @@ object TriggerEntityDamage : Trigger("entity_damage") {
                 victim = entity as? LivingEntity,
                 location = entity.location,
                 value = event.finalDamage
-            )
+            ).apply { damageEvent = event }
         )
     }
 }

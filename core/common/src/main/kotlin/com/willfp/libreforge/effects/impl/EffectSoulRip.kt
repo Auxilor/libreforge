@@ -7,10 +7,12 @@ import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.getOrNull
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.attribute.Attribute
 import org.bukkit.entity.LivingEntity
 
@@ -56,6 +58,12 @@ object EffectSoulRip : Effect<NoCompileData>("soul_rip") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -66,6 +74,7 @@ object EffectSoulRip : Effect<NoCompileData>("soul_rip") {
         val healMultiplier = config.getOrNull("heal_multiplier") { getDoubleFromExpression(it, data) } ?: 1.0
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) player else null
+        val damageType = config.getDamageType()
 
         if (!Regions.canReach(location, radius)) {
             return false
@@ -80,7 +89,7 @@ object EffectSoulRip : Effect<NoCompileData>("soul_rip") {
         var totalHeal = 0.0
         for (entity in targets) {
             totalHeal += minOf(damage, entity.health)
-            entity.dealDamage(damage, source, trueDamage)
+            entity.withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
         }
 
         val maxHealth = player.getAttribute(Attribute.MAX_HEALTH)!!.value

@@ -7,11 +7,13 @@ import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.getIntFromExpression
 import com.willfp.libreforge.plugin
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.libreforge.withDamageType
 import org.bukkit.entity.LivingEntity
 
 object EffectShockwave : Effect<NoCompileData>("shockwave") {
@@ -62,6 +64,12 @@ object EffectShockwave : Effect<NoCompileData>("shockwave") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            example = "ice"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -73,6 +81,7 @@ object EffectShockwave : Effect<NoCompileData>("shockwave") {
         val knockback = config.getDoubleFromExpression("knockback", data)
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) player else null
+        val damageType = config.getDamageType()
 
         if (!Regions.canReach(origin, radius)) {
             return false
@@ -85,17 +94,19 @@ object EffectShockwave : Effect<NoCompileData>("shockwave") {
             pulse++
             val currentRadius = radius * pulse / pulses
 
-            origin.world?.getNearbyEntities(origin, currentRadius, currentRadius, currentRadius)
-                ?.filterIsInstance<LivingEntity>()
-                ?.filter { it !in hit && it != player }
-                ?.forEach { entity ->
-                    hit.add(entity)
-                    val dir = entity.location.toVector()
-                        .subtract(origin.toVector())
-                        .normalize()
-                    entity.velocity = dir.multiply(knockback)
-                    entity.dealDamage(damage, source, trueDamage)
-                }
+            origin.world?.run {
+                getNearbyEntities(origin, currentRadius, currentRadius, currentRadius)
+                    .filterIsInstance<LivingEntity>()
+                    .filter { it !in hit && it != player }
+                    .forEach { entity ->
+                        hit.add(entity)
+                        val dir = entity.location.toVector()
+                            .subtract(origin.toVector())
+                            .normalize()
+                        entity.velocity = dir.multiply(knockback)
+                        entity.withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
+                    }
+            }
 
             if (pulse >= pulses) task.cancel()
         }, 0L, 3L)

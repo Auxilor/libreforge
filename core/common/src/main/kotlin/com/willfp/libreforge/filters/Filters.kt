@@ -31,6 +31,7 @@ import com.willfp.libreforge.filters.impl.FilterBlocks
 import com.willfp.libreforge.filters.impl.FilterBonemealed
 import com.willfp.libreforge.filters.impl.FilterContainerContains
 import com.willfp.libreforge.filters.impl.FilterDamageCause
+import com.willfp.libreforge.filters.impl.FilterDamageType
 import com.willfp.libreforge.filters.impl.FilterEnchant
 import com.willfp.libreforge.filters.impl.FilterEntities
 import com.willfp.libreforge.filters.impl.FilterFromSpawner
@@ -135,6 +136,7 @@ object Filters : AliasedRegistry<Filter<*, *>>() {
         register(FilterBonemealed)
         register(FilterContainerContains)
         register(FilterDamageCause)
+        register(FilterDamageType)
         register(FilterEnchant)
         register(FilterEntities)
         register(FilterFromSpawner)

@@ -8,12 +8,14 @@ import com.willfp.libreforge.Regions
 import com.willfp.libreforge.arguments
 import com.willfp.libreforge.dealDamage
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.getDamageType
 import com.willfp.libreforge.getDoubleFromExpression
 import com.willfp.libreforge.getIntFromExpression
 import com.willfp.libreforge.plugin
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
 import com.willfp.libreforge.triggers.impl.TriggerKill
+import com.willfp.libreforge.withDamageType
 import org.bukkit.Statistic
 import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
@@ -61,6 +63,12 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
             type = ArgType.BOOLEAN,
             default = "false"
         )
+        optional(
+            "damage_type",
+            description = "A custom damage type ID of your choice, read by the damage_type filter. This does not change the damage cause. Has no effect with true_damage.",
+            type = ArgType.STRING,
+            default = "bleed"
+        )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
@@ -71,12 +79,14 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
         val amount = config.getIntFromExpression("amount", data)
         val trueDamage = config.getBool("true_damage")
         val source = if (config.getBool("use_source")) data.player else null
+        val damageType = config.getDamageType() ?: id
 
         val deaths = (victim as? Player)?.getStatistic(Statistic.DEATHS)
         var current = 0
 
         plugin.scheduler.on(victim).runTimer({ task ->
-            val finished = victim.hasDiedSince(deaths) || victim.bleed(damage, source, trueDamage, data.player)
+            val finished = victim.hasDiedSince(deaths) ||
+                victim.bleed(damage, source, trueDamage, data.player, damageType)
 
             current++
 
@@ -96,7 +106,13 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
         return this is Player && getStatistic(Statistic.DEATHS) != deaths
     }
 
-    private fun LivingEntity.bleed(damage: Double, source: Player?, trueDamage: Boolean, player: Player?): Boolean {
+    private fun LivingEntity.bleed(
+        damage: Double,
+        source: Player?,
+        trueDamage: Boolean,
+        player: Player?,
+        damageType: String
+    ): Boolean {
         val killed = damage >= health
 
         if (killed) {
@@ -114,7 +130,7 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
             }
         }
 
-        dealDamage(damage, source, trueDamage)
+        withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
 
         return killed
     }
