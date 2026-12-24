@@ -22,7 +22,6 @@ object TriggerEntityDamage : Trigger("entity_damage") {
 
     override val parameters = setOf(
         TriggerParameter.VICTIM,
-        TriggerParameter.EVENT,
         TriggerParameter.LOCATION,
         TriggerParameter.VALUE
     )
