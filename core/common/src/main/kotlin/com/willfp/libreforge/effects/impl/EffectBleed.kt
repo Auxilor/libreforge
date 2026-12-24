@@ -85,9 +85,8 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
         var current = 0
 
         plugin.scheduler.on(victim).runTimer({ task ->
-            val finished = victim.hasDiedSince(deaths) || victim.withDamageType(damageType) {
-                bleed(damage, source, trueDamage, data.player)
-            }
+            val finished = victim.hasDiedSince(deaths) ||
+                victim.bleed(damage, source, trueDamage, data.player, damageType)
 
             current++
 
@@ -107,7 +106,13 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
         return this is Player && getStatistic(Statistic.DEATHS) != deaths
     }
 
-    private fun LivingEntity.bleed(damage: Double, source: Player?, trueDamage: Boolean, player: Player?): Boolean {
+    private fun LivingEntity.bleed(
+        damage: Double,
+        source: Player?,
+        trueDamage: Boolean,
+        player: Player?,
+        damageType: String
+    ): Boolean {
         val killed = damage >= health
 
         if (killed) {
@@ -125,7 +130,7 @@ object EffectBleed : Effect<NoCompileData>("bleed") {
             }
         }
 
-        dealDamage(damage, source, trueDamage)
+        withDamageType(damageType) { dealDamage(damage, source, trueDamage) }
 
         return killed
     }
