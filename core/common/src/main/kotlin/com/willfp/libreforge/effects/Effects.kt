@@ -165,6 +165,7 @@ import com.willfp.libreforge.effects.impl.EffectPullToLocation
 import com.willfp.libreforge.effects.impl.EffectRandomPlayer
 import com.willfp.libreforge.effects.impl.EffectRandomTeleport
 import com.willfp.libreforge.effects.impl.EffectRapidBows
+import com.willfp.libreforge.effects.impl.EffectReelRandomItem
 import com.willfp.libreforge.effects.impl.EffectReelSpeedMultiplier
 import com.willfp.libreforge.effects.impl.EffectReflect
 import com.willfp.libreforge.effects.impl.EffectRegenMultiplier
@@ -697,6 +698,7 @@ object Effects : AliasedRegistry<Effect<*>>() {
         register(EffectRandomPlayer)
         register(EffectRandomTeleport)
         register(EffectRapidBows)
+        register(EffectReelRandomItem)
         register(EffectReelSpeedMultiplier)
         register(EffectReflect)
         register(EffectRegenMultiplier)
