@@ -25,7 +25,7 @@ object FilterDamageType : Filter<NoCompileData, Collection<String>>("damage_type
         config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
-        val event = data.event
+        val event = data.event ?: data.damageEvent
 
         if (event is EntityDamageEvent) {
             return value.any { it.equals(event.damageType, ignoreCase = true) }

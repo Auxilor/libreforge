@@ -38,11 +38,10 @@ object TriggerEntityDamageByEntity : Trigger("entity_damage_by_entity") {
             entity.toDispatcher(),
             TriggerData(
                 victim = damager,
-                event = event,
                 location = entity.location,
                 value = event.finalDamage,
                 altValue = event.getDamage(EntityDamageEvent.DamageModifier.BASE)
-            )
+            ).apply { damageEvent = event }
         )
     }
 }

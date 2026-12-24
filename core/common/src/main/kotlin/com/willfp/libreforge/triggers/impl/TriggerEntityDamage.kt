@@ -34,10 +34,9 @@ object TriggerEntityDamage : Trigger("entity_damage") {
             entity.toDispatcher(),
             TriggerData(
                 victim = entity as? LivingEntity,
-                event = event,
                 location = entity.location,
                 value = event.finalDamage
-            )
+            ).apply { damageEvent = event }
         )
     }
 }
