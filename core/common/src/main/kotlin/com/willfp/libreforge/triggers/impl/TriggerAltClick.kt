@@ -111,10 +111,8 @@ object TriggerAltClick : Trigger("alt_click") {
             }
         }
 
-        if (event.clickedBlock != null) {
-            if (BLOCK_BLACKLIST.contains(event.clickedBlock!!.type)) {
-                return
-            }
+        if (event.clickedBlock?.type in BLOCK_BLACKLIST) {
+            return
         }
 
         val location: Location?
@@ -127,7 +125,7 @@ object TriggerAltClick : Trigger("alt_click") {
         val entityResult = world.rayTraceEntities(
             player.eyeLocation,
             player.eyeLocation.direction, Regions.reachableDistance(player.eyeLocation, 50.0), 3.0
-        ) { entity: Entity? -> entity is LivingEntity }
+        ) { entity: Entity? -> entity is LivingEntity && entity != player }
 
         location = result?.hitPosition?.toLocation(world)
             ?: if (entityResult != null) {
