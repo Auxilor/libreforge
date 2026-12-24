@@ -1,11 +1,13 @@
 package com.willfp.libreforge.filters.impl
 
 import com.willfp.eco.core.config.interfaces.Config
+import com.willfp.eco.core.integrations.DisabledIntegrations
 import com.willfp.libreforge.ArgType
 import com.willfp.libreforge.NoCompileData
 import com.willfp.libreforge.damageType
 import com.willfp.libreforge.filters.Filter
 import com.willfp.libreforge.triggers.TriggerData
+import io.lumine.mythic.bukkit.events.MythicDamageEvent
 import org.bukkit.event.entity.EntityDamageEvent
 
 object FilterDamageType : Filter<NoCompileData, Collection<String>>("damage_type") {
@@ -23,7 +25,12 @@ object FilterDamageType : Filter<NoCompileData, Collection<String>>("damage_type
         config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
-        val event = data.event as? EntityDamageEvent ?: return true
-        return value.any { it.equals(event.damageType, ignoreCase = true) }
+        val event = data.event
+
+        if (event is EntityDamageEvent) {
+            return value.any { it.equals(event.damageType, ignoreCase = true) }
+        }
+
+        return !DisabledIntegrations.isEnabled("MythicMobs") || event !is MythicDamageEvent
     }
 }
