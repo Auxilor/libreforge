@@ -2,6 +2,7 @@ package com.willfp.libreforge.integrations.custom_blocks.nexo.impl
 
 import com.nexomc.nexo.api.events.custom_block.NexoBlockBreakEvent
 import com.willfp.eco.core.integrations.antigrief.AntigriefManager
+import com.willfp.eco.util.TelekinesisUtils
 import com.willfp.libreforge.drops.DropContribution
 import com.willfp.libreforge.drops.LibreforgeDrops
 import com.willfp.libreforge.filterNotEmpty
@@ -32,9 +33,8 @@ object TriggerNexoBlockItemDrop : Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun handle(event: NexoBlockBreakEvent) {
-        if (!TriggerBlockItemDrop.isEnabled) return
-
         val player = event.player
+        if (!TriggerBlockItemDrop.isEnabled && !TelekinesisUtils.testPlayer(player)) return
         if (player.gameMode == GameMode.CREATIVE || player.gameMode == GameMode.SPECTATOR) return
         if (!AntigriefManager.canBreakBlock(player, event.block)) return
 
