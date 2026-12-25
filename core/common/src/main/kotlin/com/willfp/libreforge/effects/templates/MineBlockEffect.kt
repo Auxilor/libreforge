@@ -7,6 +7,7 @@ import com.willfp.libreforge.BlockBreaker
 import com.willfp.libreforge.BonemealedBlocks
 import com.willfp.libreforge.Regions
 import com.willfp.libreforge.effects.Effect
+import com.willfp.libreforge.integrations.customblocks.CustomBlockBreakers
 import com.willfp.libreforge.plugin
 import com.willfp.libreforge.triggers.TriggerData
 import com.willfp.libreforge.triggers.TriggerParameter
@@ -15,6 +16,8 @@ import org.bukkit.Material
 import org.bukkit.block.Block
 import org.bukkit.block.BlockFace
 import org.bukkit.entity.Player
+import org.bukkit.event.block.BlockBreakEvent
+import org.bukkit.inventory.ItemStack
 import org.bukkit.util.Vector
 
 /**
@@ -116,6 +119,9 @@ abstract class MineBlockEffect<T : Any>(id: String) : Effect<T>(id) {
      * A dispatcher that owns the blocks it mines - a minion, a machine - implements
      * [BlockBreaker] to take the drops and the removal itself. Anything else falls
      * through to the player, which is every dispatcher that exists today.
+     *
+     * A custom block that is already being broken is left to the plugin that owns it, which
+     * finishes that break itself. Breaking it here too would drop its loot twice.
      */
     protected fun TriggerData.breakBlocksSafely(blocks: Collection<Block>, mode: PreventTriggerMode) {
         val breaker = this.dispatcher as? BlockBreaker
@@ -125,7 +131,13 @@ abstract class MineBlockEffect<T : Any>(id: String) : Effect<T>(id) {
             return
         }
 
-        this.player?.breakBlocksSafely(blocks, mode)
+        val player = this.player ?: return
+        val breaking = (this.event as? BlockBreakEvent)?.block
+
+        player.breakBlocksSafely(
+            blocks.filterNot { it == breaking && CustomBlockBreakers.handles(player, it) },
+            mode
+        )
     }
 
     protected fun Player.breakBlocksSafely(blocks: Collection<Block>, mode: PreventTriggerMode) {
@@ -142,7 +154,7 @@ abstract class MineBlockEffect<T : Any>(id: String) : Effect<T>(id) {
         if (mode == PreventTriggerMode.ALL) {
             val tool = this.inventory.itemInMainHand
             reachable.forEach { block ->
-                block.breakNaturally(tool)
+                this.breakSilently(block, tool)
                 BonemealedBlocks.clear(block)
             }
             return
@@ -160,11 +172,23 @@ abstract class MineBlockEffect<T : Any>(id: String) : Effect<T>(id) {
                     block.setMetadata(preventTriggerKey, plugin.createMetadataValue(true))
                 }
 
-                this.breakBlock(block)
+                this.breakWithEvents(block)
 
                 block.removeMetadata(ignoreKey, plugin)
                 block.removeMetadata(preventTriggerKey, plugin)
             }
+        }
+    }
+
+    private fun Player.breakSilently(block: Block, tool: ItemStack) {
+        if (!CustomBlockBreakers.breakBlock(this, block, silent = true)) {
+            block.breakNaturally(tool)
+        }
+    }
+
+    private fun Player.breakWithEvents(block: Block) {
+        if (!CustomBlockBreakers.breakBlock(this, block, silent = false)) {
+            this.breakBlock(block)
         }
     }
 
