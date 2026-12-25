@@ -1,6 +1,7 @@
 package com.willfp.libreforge.integrations.custom_blocks.oraxen.impl
 
 import com.willfp.eco.core.integrations.antigrief.AntigriefManager
+import com.willfp.eco.util.TelekinesisUtils
 import com.willfp.libreforge.drops.LibreforgeDrops
 import com.willfp.libreforge.filterNotEmpty
 import com.willfp.libreforge.triggers.event.DropCause
@@ -31,7 +32,7 @@ object TriggerOraxenBlockItemDrop : Listener {
     }
 
     private fun dispatchFor(player: Player, block: Block, rawItems: List<ItemStack>, clearDrop: () -> Unit) {
-        if (!TriggerBlockItemDrop.isEnabled) return
+        if (!TriggerBlockItemDrop.isEnabled && !TelekinesisUtils.testPlayer(player)) return
         if (player.gameMode == GameMode.CREATIVE || player.gameMode == GameMode.SPECTATOR) return
         if (!AntigriefManager.canBreakBlock(player, block)) return
 

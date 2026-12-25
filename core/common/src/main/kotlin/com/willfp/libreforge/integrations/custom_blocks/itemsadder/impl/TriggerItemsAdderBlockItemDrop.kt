@@ -1,6 +1,7 @@
 package com.willfp.libreforge.integrations.custom_blocks.itemsadder.impl
 
 import com.willfp.eco.core.integrations.antigrief.AntigriefManager
+import com.willfp.eco.util.TelekinesisUtils
 import com.willfp.libreforge.drops.DropContribution
 import com.willfp.libreforge.drops.LibreforgeDrops
 import com.willfp.libreforge.filterNotEmpty
@@ -32,9 +33,8 @@ object TriggerItemsAdderBlockItemDrop : Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun handle(event: CustomBlockBreakEvent) {
-        if (!TriggerBlockItemDrop.isEnabled) return
-
         val player = event.player
+        if (!TriggerBlockItemDrop.isEnabled && !TelekinesisUtils.testPlayer(player)) return
         if (player.gameMode == GameMode.CREATIVE || player.gameMode == GameMode.SPECTATOR) return
         if (!AntigriefManager.canBreakBlock(player, event.block)) return
 
