@@ -80,6 +80,10 @@ class DateBoundaryTracker {
      */
     fun advance(now: LocalDateTime): List<DateBoundary> {
         val last = previous
+        // Keep the latest reading so crossing the same boundary after a clock correction cannot fire it twice.
+        if (last != null && now <= last) {
+            return emptyList()
+        }
         previous = now
 
         if (last == null) {
@@ -106,7 +110,6 @@ class DateBoundaryTracker {
         val starts = DatePeriod.entries.mapNotNull { period ->
             val periodStart = period.startOf(now)
 
-            // Only forwards, so the clock going back (e.g. daylight saving ending) doesn't re-fire
             if (periodStart <= period.startOf(last)) {
                 return@mapNotNull null
             }

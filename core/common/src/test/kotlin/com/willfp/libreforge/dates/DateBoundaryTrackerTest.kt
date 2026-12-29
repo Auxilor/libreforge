@@ -71,6 +71,28 @@ class DateBoundaryTrackerTest {
     }
 
     @Test
+    fun clockCorrectionAcrossMidnightDoesNotReplayBoundaries() {
+        val tracker = DateBoundaryTracker()
+        tracker.names("2026-10-31T23:58:00")
+        val starts = listOf("hour_start", "day_start", "month_start")
+        assertEquals(starts, tracker.names("2026-11-01T00:00:02"))
+
+        assertEquals(emptyList<String>(), tracker.names("2026-10-31T23:59:58"))
+        assertEquals(emptyList<String>(), tracker.names("2026-11-01T00:00:03"))
+        assertEquals(listOf("hour_end"), tracker.names("2026-11-01T00:59:00"))
+        assertEquals(listOf("hour_start"), tracker.names("2026-11-01T01:00:00"))
+    }
+
+    @Test
+    fun clockCorrectionDoesNotRepeatAnHourStart() {
+        val tracker = DateBoundaryTracker()
+        tracker.names("2026-10-01T13:59:58")
+        assertEquals(listOf("hour_start"), tracker.names("2026-10-01T14:00:00"))
+        tracker.names("2026-10-01T13:59:59")
+        assertEquals(emptyList<String>(), tracker.names("2026-10-01T14:00:01"))
+    }
+
+    @Test
     fun clockGoingBackDoesNotRefire() {
         val tracker = DateBoundaryTracker()
         tracker.names("2026-10-25T01:58:59")
